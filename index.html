@@ -1,0 +1,192 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Для моей любимой ❤️</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(145deg, #fce4ec, #fff0f5);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .card {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            max-width: 650px;
+            width: 100%;
+            padding: 40px;
+            border-radius: 40px;
+            box-shadow: 0 20px 60px rgba(233,30,99,0.2);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .heart { font-size: 80px; display: block; margin-bottom: 20px; animation: pulse 1.5s infinite alternate; }
+        @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.1); } }
+        h1 { font-size: 2.2rem; color: #880e4f; margin-bottom: 20px; }
+        .greeting { font-size: 1.3rem; color: #ad1457; margin-bottom: 30px; font-style: italic; line-height: 1.6; }
+        .message { font-size: 1.1rem; color: #4a4a4a; line-height: 1.8; margin-bottom: 40px; padding: 0 10px; }
+
+        /* Кнопки */
+        .buttons { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-bottom: 30px; }
+        .btn {
+            display: inline-block; padding: 16px 36px; border-radius: 50px;
+            text-decoration: none; font-size: 1.1rem; font-weight: bold;
+            letter-spacing: 1px; transition: 0.3s; cursor: pointer; border: none;
+            color: white;
+        }
+        .btn-gray { background: #9e9e9e; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .btn-gray:hover { background: #757575; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
+        .btn-light { background: #f8bbd0; color: #880e4f; box-shadow: 0 5px 15px rgba(233,30,99,0.2); }
+        .btn-light:hover { background: #f48fb1; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(233,30,99,0.3); }
+
+        /* Сообщение от серой кнопки */
+        #gray-message { 
+            margin-top: 20px; 
+            font-size: 1.2rem; 
+            color: #d84315; 
+            font-weight: bold; 
+            opacity: 0; 
+            transform: translateY(10px); 
+            transition: all 0.4s ease; 
+            text-shadow: 0 2px 4px rgba(216, 67, 21, 0.2);
+        }
+        #gray-message.show { opacity: 1; transform: translateY(0); }
+
+        /* Блок с секретным посланием */
+        #secret-message-area {
+            display: none;
+            margin-top: 30px;
+            padding: 25px;
+            background: #fff0f7;
+            border: 2px dashed #d81b60;
+            border-radius: 20px;
+            animation: fadeIn 0.6s ease-out;
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+        
+        #secret-title { font-size: 1.4rem; color: #880e4f; margin-bottom: 15px; font-weight: normal; }
+        #secret-text { font-size: 1.15rem; color: #555; line-height: 1.7; }
+        .sparkle { color: #ffab91; }
+
+        /* --- НОВЫЙ БЛОК ВНИЗУ --- */
+        .final-footer {
+            margin-top: 40px; /* Отступ от карточки */
+            text-align: center;
+        }
+        .unique-title {
+            font-size: 1.8rem;
+            color: #880e4f;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            display: inline-block;
+        }
+        /* Декоративная линия под заголовком */
+        .unique-title::after {
+            content: '';
+            display: block;
+            width: 80%;
+            height: 3px;
+            background: #ff9800;
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr; /* Две колонки */
+            gap: 15px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        .photo-item {
+            aspect-ratio: 1/1; /* Квадратные фото */
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+        .photo-item:hover {
+            transform: scale(1.03);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <span class="heart">💖</span>
+        <h1>Приветствие</h1>
+        
+        <div class="greeting">
+            Здравствуй, дорогая! Я так сильно соскучился по тебе,<br>
+            что решил создать этот сайт для тебя ❤️
+        </div>
+
+        <div class="message">
+            <p>Ты – свет в моём окне, причина моей улыбки.<br>
+            Каждый день с тобой – подарок. Спасибо, что ты есть!</p>
+            <p style="margin-top:15px;">Я хочу, чтобы ты навсегда осталась частью моей жизни.</p>
+        </div>
+
+        <div class="buttons">
+            <button class="btn btn-gray" onclick="showGrayMessage()">Стать моей любовью</button>
+            <button class="btn btn-light" onclick="showSecretMessage()">Уже любовь ❤️</button>
+        </div>
+
+        <!-- Сообщение для серой кнопки -->
+        <div id="gray-message">
+            💖 Сердце уже занято любимой! 💖
+        </div>
+
+        <!-- Блок с секретным посланием -->
+        <div id="secret-message-area">
+            <h3 id="secret-title">Это только для тебя… ✨</h3>
+            <div id="secret-text">
+                <p>Знаешь, что я люблю в тебе больше всего? Не только твою улыбку, от которой всё внутри теплеет. А то, как ты умеешь слушать — по-настоящему, будто весь мир замирает, пока говоришь ты.</p>
+                <p style="margin-top:12px;">Ты делаешь даже самые серые дни яркими. Просто тем, что ты рядом. И я так благодарен за каждую минуту, которую мы проводим вместе.</p>
+                <p style="margin-top:12px; font-style:italic;">С любовью, твой <span class="sparkle">❤️</span></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- НОВЫЙ БЛОК: Надпись и фото -->
+    <div class="final-footer">
+        <h2 class="unique-title">Единственная в моём сердце💖</h2>
+        <div class="photo-grid">
+            <!-- ФОТО 1: Сюда вставь ссылку на своё фото -->
+            <!-- Если у тебя есть файл, например, "photo1.jpg", просто напиши src="photo1.jpg" -->
+            <img src="https://mail.google.com/mail/u/0?ui=2&ik=41abae48b4&attid=0.0.6&permmsgid=msg-a:r928495076650594519&th=19f13e8cccba4010&view=fimg&fur=ip&permmsgid=msg-a:r928495076650594519&sz=s0-l75-ft&attbid=ANGjdJ_TR4HS-ywHZGTOUkF5NYFQJTCX-qP-tCADDa_UdFfKE2I5tQS26rDs0RUv2v21jAs9qAULiypfLxuorCDjVqJXdrJpYo6pubp-XS_wDkIaIHcaiujLoqY4Bl4&disp=emb&realattid=ii_19f13e8aaf1b86f2ca27&zw" alt="https://mail.google.com/mail/u/0?ui=2&ik=41abae48b4&attid=0.1&permmsgid=msg-a:r928495076650594519&th=19f13e8cccba4010&view=att&disp=safe&realattid=19f13e6d01331cef3491&zw.jpg" class="photo-item">
+            
+            <!-- ФОТО 2: Сюда вставь второе фото -->
+            <img src="https://images.unsplash.com/photo-1579751138620-9c90ff4d5196?w=500&q=80" alt="Тёплое фото" class="photo-item">
+        </div>
+    </div>
+
+    <script>
+        // Логика серой кнопки
+        function showGrayMessage() {
+            const msg = document.getElementById('gray-message');
+            msg.classList.add('show');
+            setTimeout(() => { msg.classList.remove('show'); }, 5000);
+        }
+
+        // Логика светлой кнопки
+        function showSecretMessage() {
+            const area = document.getElementById('secret-message-area');
+            area.style.display = 'block';
+            window.scrollTo(0, area.offsetTop - 20);
+        }
+    </script>
+</body>
+</html>
